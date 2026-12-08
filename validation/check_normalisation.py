@@ -3,7 +3,7 @@
 import json, pathlib, sys, unicodedata
 from collections import Counter
 
-CANONICAL = None  # "NFC" or "NFD"
+CANONICAL = "NFC"  # required form for every TEXT_FIELDS value (see docs/known-limitations.md)
 TEXT_FIELDS = ("source_text", "source_text_normalized", "english_translation")
 
 
@@ -14,6 +14,9 @@ def records():
 
 
 def main():
+    if CANONICAL not in (None, "NFC", "NFD"):
+        print(f"CANONICAL must be None, 'NFC' or 'NFD', not {CANONICAL!r}", file=sys.stderr)
+        return 2
     seen, checked = Counter(), 0
     for rec in records():
         for f in TEXT_FIELDS:

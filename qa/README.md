@@ -41,6 +41,32 @@ It prints a count per config and writes the flagged rows to a CSV with the colum
 
 Attach the CSV to an issue rather than committing it, since results change with each release.
 
+## alignment_report.py
+
+Flags pairs whose English does not seem to match the source sentence, using
+[LaBSE](https://huggingface.co/sentence-transformers/LaBSE) (Apache-2.0), a model that places
+sentences from over 100 languages in one shared space. Each source sentence is scored against
+its own English and against the English of the rows just before and after it.
+
+Packages: `pip install sentence-transformers` (it brings in PyTorch). The model, about 2 GB,
+downloads on the first run. A GPU or Apple Silicon makes it much faster, but a laptop CPU works.
+
+```
+python qa/alignment_report.py ~/okwu-data --out alignment-report.csv
+```
+
+It prints counts per config and source, and writes the flagged rows with the columns
+`record_id`, `source`, `reason`, `own`, `prev`, `next`, `source_text` and
+`english_translation`.
+
+| Reason | Meaning |
+|---|---|
+| `low` | The pair scores below 0.30 (change with `--low`). |
+| `neighbour` | The English of the row before or after scores more than 0.15 higher than the row's own English (change with `--margin`), so the English may have slipped by one row. |
+
+Flags are leads for a fluent reviewer, not proof. Greetings and very short phrases often score
+low even when they are correct.
+
 ---
 
 Okwu documentation © 2026 ESM Global Productions LLC, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

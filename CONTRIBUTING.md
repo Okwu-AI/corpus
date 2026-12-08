@@ -34,6 +34,32 @@ speaker of that language. Reviewers work from a published rubric — see
 
 Disagreements between reviewers are escalated and adjudicated rather than averaged.
 
+## Labels
+Labels say what an issue or pull request is about and where it stands. People with triage
+access or above apply them, and some issue forms add them automatically. Ask a maintainer if
+a label you need is missing.
+
+| Label | Use it for |
+|---|---|
+| `correction` | A fix to an existing record. The correction form adds it. |
+| `needs-review` | Waiting for a validator who reads the language. The correction form adds it. |
+| `needs-changes` | Sent back to the contributor to fix something. |
+| `escalated` | Reviewers disagreed, and the decision is being adjudicated (see Review above). |
+| `rights` | A licensing or provenance question. Report rights disputes privately, as `SECURITY.md` explains. |
+| `metadata` | Improving record metadata, such as `source` or `source_url`. |
+| `bug` | Tooling, CI or docs that do not work as described. |
+| `documentation` | Docs that are wrong, unclear, out of date or missing. |
+| `enhancement` | A new feature, or an improvement to the tooling. |
+| `accessibility` | Something that is a barrier for people with disabilities. |
+| `good first issue` | Small, well-described work that suits a newcomer. |
+| `help wanted` | Work the maintainers would like help with. |
+| `question` | More information is needed before anyone can act. |
+| `duplicate` | Already reported. Link the original and close this one. |
+| `invalid` | Not a real problem, or not about this repository. |
+| `wontfix` | A real request that will not be done. Say why when closing. |
+| `dependencies` | Dependency updates, usually opened by Dependabot. |
+| `github_actions` | Changes to GitHub Actions workflows, usually opened by Dependabot. |
+
 ## Becoming a reviewer
 Contributors with a track record of accepted contributions can apply.
 See `GOVERNANCE.md`.

@@ -3,7 +3,7 @@
 import json, pathlib, sys, unicodedata
 from collections import Counter
 
-CANONICAL = None  # "NFC" or "NFD"
+CANONICAL = "NFC"  # the published corpus is NFC (docs/known-limitations.md)
 TEXT_FIELDS = ("source_text", "source_text_normalized", "english_translation")
 
 

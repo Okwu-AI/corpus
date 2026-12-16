@@ -22,6 +22,9 @@ Every released version: what changed, what was corrected, what was withdrawn.
   Apache-2.0; the documentation, including the schema docs, is CC BY 4.0.
 - `LICENSING.md` asked for citation with "the release DOI". No DOI has been minted yet, so
   citation now points to `CITATION.cff` only.
+- `CITATION.cff` gave the data licence as `license: CDLA-Permissive-2.0`, which the Citation
+  File Format does not accept, so the file failed validation. It now gives the licence as
+  `license-url`.
 
 ## [1.9.0] - 2026-10-14
 

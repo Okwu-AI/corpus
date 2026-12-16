@@ -7,6 +7,6 @@ authors:
     website: "https://okwu.ai"
 version: "1.9.0"
 date-released: "2026-10-14"
-license: CDLA-Permissive-2.0
+license-url: "https://cdla.dev/permissive-2-0/"
 repository-code: "https://github.com/Okwu-AI/corpus"
 url: "https://huggingface.co/datasets/Okwu/african-language-parallel-corpus"

@@ -55,17 +55,6 @@
     "created_at": "2026-08-29"
   },
   {
-    "record_id": "YOR-000006",
-    "source_lang": "yor",
-    "source_text": "Kú àárọ̀",
-    "source_text_normalized": "Kú àárọ̀",
-    "english_translation": "Good afternoon",
-    "verified": true,
-    "source": "NKENNE lessons",
-    "source_url": "",
-    "created_at": "2026-08-29"
-  },
-  {
     "record_id": "YOR-000007",
     "source_lang": "yor",
     "source_text": "Kú ọ̀sán",
@@ -104,6 +93,17 @@
     "source_text": "Kín ni orúkọ rẹ?",
     "source_text_normalized": "Kín ni orúkọ rẹ?",
     "english_translation": "What is your name?",
+    "verified": true,
+    "source": "NKENNE lessons",
+    "source_url": "",
+    "created_at": "2026-08-29"
+  },
+  {
+    "record_id": "YOR-000016",
+    "source_lang": "yor",
+    "source_text": "Ṣé o mọ èdè Yorùbá?",
+    "source_text_normalized": "Ṣé o mọ èdè Yorùbá?",
+    "english_translation": "Do you know Yorùbá?",
     "verified": true,
     "source": "NKENNE lessons",
     "source_url": "",
@@ -220,17 +220,6 @@
     "created_at": "2026-08-29"
   },
   {
-    "record_id": "PCM-000001",
-    "source_lang": "pcm",
-    "source_text": "Pdgin",
-    "source_text_normalized": "Pdgin",
-    "english_translation": "English",
-    "verified": true,
-    "source": "NKENNE lessons",
-    "source_url": "",
-    "created_at": "2026-08-29"
-  },
-  {
     "record_id": "PCM-000002",
     "source_lang": "pcm",
     "source_text": "How you de",
@@ -297,17 +286,6 @@
     "created_at": "2026-08-29"
   },
   {
-    "record_id": "PCM-000008",
-    "source_lang": "pcm",
-    "source_text": "She like to travel wit her daughter pikin",
-    "source_text_normalized": "She like to travel wit her daughter pikin",
-    "english_translation": "No, that’s not important",
-    "verified": true,
-    "source": "NKENNE lessons",
-    "source_url": "",
-    "created_at": "2026-08-29"
-  },
-  {
     "record_id": "PCM-000009",
     "source_lang": "pcm",
     "source_text": "Dem arrive around 9:20 by car",
@@ -324,6 +302,28 @@
     "source_text": "Dem go stay for 2 days",
     "source_text_normalized": "Dem go stay for 2 days",
     "english_translation": "They are staying for 2 days",
+    "verified": true,
+    "source": "NKENNE lessons",
+    "source_url": "",
+    "created_at": "2026-08-29"
+  },
+  {
+    "record_id": "PCM-000011",
+    "source_lang": "pcm",
+    "source_text": "Your husband dey house?",
+    "source_text_normalized": "Your husband dey house?",
+    "english_translation": "Is your husband at home?",
+    "verified": true,
+    "source": "NKENNE lessons",
+    "source_url": "",
+    "created_at": "2026-08-29"
+  },
+  {
+    "record_id": "PCM-000014",
+    "source_lang": "pcm",
+    "source_text": "I fit invite una both?",
+    "source_text_normalized": "I fit invite una both?",
+    "english_translation": "Can I invite you both?",
     "verified": true,
     "source": "NKENNE lessons",
     "source_url": "",

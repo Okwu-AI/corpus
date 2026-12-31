@@ -30,7 +30,7 @@ THOUSANDS = re.compile(r"(?<=\d)[,.  ](?=\d{3}(?!\d))")
 ZERO_MINUTES = re.compile(r"(?<=\d)[:.]00(?!\d)")
 DIGITS = re.compile(r"\d+")
 # An hour in Swahili: the number after "saa", or the hour part of a time such as 2:30.
-SWAHILI_HOUR = re.compile(r"\bsaa\s+(\d{1,2})\b|(?<!\d)(\d{1,2})(?=[:.]\d{2}(?!\d))", re.IGNORECASE)
+SWAHILI_HOUR = re.compile(r"\bsaa\s+(\d{1,2})\b|(?<!\d)(\d{1,2})(?=:\d{2}(?!\d))", re.IGNORECASE)
 
 
 def numbers(text):
@@ -73,7 +73,10 @@ def main():
     flagged = []
     for path in files:
         with path.open(newline="", encoding="utf-8") as f:
-            for row in csv.DictReader(f):
+            reader = csv.DictReader(f)
+            if "source_lang" not in (reader.fieldnames or ()):
+                continue  # not a data file, for example an earlier report
+            for row in reader:
                 config = f"{row['source_lang']}-eng"
                 counts[config, "rows"] += 1
                 src = numbers(row["source_text"])

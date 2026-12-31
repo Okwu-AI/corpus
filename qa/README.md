@@ -4,8 +4,8 @@ Scripts here look for likely problems in the published data. They only read the 
 never change it. Their results go into issues for fluent reviewers, and fixes ship through the
 release process.
 
-These scripts are run by hand, not in CI, so they have no lock file. Each one lists the packages
-it needs below.
+These scripts are run by hand, not in CI, so they have no lock file. Each one says which packages
+it needs, either below or on its own page in this folder.
 
 ## Get the data
 

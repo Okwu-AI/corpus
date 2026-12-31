@@ -10,8 +10,8 @@ It uses LaBSE (sentence-transformers/LaBSE, Apache-2.0), a model that places sen
 over 100 languages in one shared space, so a sentence and its translation land close together.
 For each row it scores the source sentence against:
   own   its own English
-  prev  the English of the row before
-  next  the English of the row after
+  prev  the English of the row before, if it has the same source
+  next  the English of the row after, if it has the same source
 Scores run from -1 to 1; a good translation pair usually scores well above 0.5.
 
 A row is flagged when:
@@ -33,13 +33,18 @@ import torch
 from sentence_transformers import SentenceTransformer
 
 MODEL = "sentence-transformers/LaBSE"
+FIELDS = ["record_id", "source", "reason", "own", "prev", "next", "source_text",
+          "english_translation"]
 
 
 def load(data_dir):
     rows = collections.defaultdict(list)
     for path in sorted(data_dir.rglob("*.csv")):
         with path.open(newline="", encoding="utf-8") as f:
-            for row in csv.DictReader(f):
+            reader = csv.DictReader(f)
+            if "source_lang" not in (reader.fieldnames or ()):
+                continue  # not a data file, for example an earlier report
+            for row in reader:
                 rows[f"{row['source_lang']}-eng"].append(row)
     return rows
 
@@ -77,8 +82,11 @@ def main():
         own = np.sum(src * eng, axis=1)
         prev = np.full(len(rows), -1.0)
         nxt = np.full(len(rows), -1.0)
-        prev[1:] = np.sum(src[1:] * eng[:-1], axis=1)
-        nxt[:-1] = np.sum(src[:-1] * eng[1:], axis=1)
+        # Rows only follow on from each other within one source.
+        source = np.array([r["source"] for r in rows])
+        same = source[1:] == source[:-1]
+        prev[1:] = np.where(same, np.sum(src[1:] * eng[:-1], axis=1), -1.0)
+        nxt[:-1] = np.where(same, np.sum(src[:-1] * eng[1:], axis=1), -1.0)
 
         for i, row in enumerate(rows):
             group = (config, row["source"])
@@ -105,8 +113,7 @@ def main():
             })
 
     with args.out.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=list(flagged[0]) if flagged else ["record_id"],
-                                lineterminator="\n")
+        writer = csv.DictWriter(f, fieldnames=FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(flagged)
 

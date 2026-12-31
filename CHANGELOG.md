@@ -8,6 +8,7 @@ Every released version: what changed, what was corrected, what was withdrawn.
 - The CC BY 4.0 legal code (`LICENSES/CC-BY-4.0.txt`) and a licence notice at the end of each
   covered document. `CONTRIBUTING.md` and the pull request template now say that contributions
   are licensed under the licence for their kind.
+- `notebooks/quickstart.ipynb`: a beginner notebook that loads, filters and exports the corpus.
 
 ### Corrected
 - `README.md`: the quick start called `load_dataset` without a configuration name, which fails

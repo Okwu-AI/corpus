@@ -21,6 +21,7 @@ validation tooling and documented review process used to produce them.
 | `validation/` | Automated checks run on every contribution |
 | `eval/` | Benchmark policy and held-out evaluation sets |
 | `docs/` | Getting started, schema reference, validation guide, limitations |
+| `notebooks/` | Quickstart notebook that runs in Google Colab |
 | `release/` | Release runbook and manifest format |
 | `fixtures/` | Sample records used by tests and documentation |
 
@@ -39,6 +40,10 @@ validation tooling and documented review process used to produce them.
 - Web contribution and review interface (currently handled through issues and pull requests)
 
 ## Quick start
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Okwu-AI/corpus/blob/main/notebooks/quickstart.ipynb)
+
+To try the corpus in your browser, click the badge. It opens `notebooks/quickstart.ipynb` in Google Colab.
 
 ```python
 from datasets import load_dataset

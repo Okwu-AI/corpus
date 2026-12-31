@@ -1,5 +1,10 @@
 # Getting started
 
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Okwu-AI/corpus/blob/main/notebooks/quickstart.ipynb)
+
+To try the corpus in your browser, click the badge. It opens the
+[quickstart notebook](../notebooks/quickstart.ipynb) in Google Colab.
+
 ## Load the corpus
 
 ```python

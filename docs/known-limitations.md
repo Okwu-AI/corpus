@@ -10,6 +10,11 @@
   metadata (dialect, domain, register, quality tier) is supported by the schema but not
   populated in this release.
 - **Validation coverage.** Records carry a `verified` flag indicating review status.
+- **Benchmark overlap.** An exact and near match check of 1.9.0 found no pair in FLORES-200 (dev
+  and devtest). Two Swahili rows, `SWA-003123` and `SWA-005319`, share one short news sentence with
+  the MAFAND-MT test set. The other 16 matching rows, there and in NTREX-128, share only a short
+  phrase. Reworded sentences are not checked. See
+  [`qa/benchmark-overlap.md`](../qa/benchmark-overlap.md).
 - **Localised English (Swahili).** 1,071 `swa-eng` pairs (914 from 1.7.0, 157 from 1.8.0) use
   English that the translators rewrote with East African names, places and currency (for example
   Kelechi -> Maria, Kaduna -> Tanga, naira -> shillings). Each pair matches itself, but these lines

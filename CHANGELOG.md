@@ -5,6 +5,7 @@ Every released version: what changed, what was corrected, what was withdrawn.
 ## [Unreleased]
 
 ### Added
+- `qa/benchmark_overlap.py`: finds corpus rows that also appear in FLORES-200, NTREX-128 or MAFAND-MT.
 - The CC BY 4.0 legal code (`LICENSES/CC-BY-4.0.txt`) and a licence notice at the end of each
   covered document. `CONTRIBUTING.md` and the pull request template now say that contributions
   are licensed under the licence for their kind.

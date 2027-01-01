@@ -31,6 +31,7 @@ pull request, with its source. See `LICENSING.md`.
 Every contribution runs through automated checks, then human review by a qualified
 speaker of that language. Reviewers work from a published rubric — see
 `docs/validation-guide.md`. Decisions and reasons are recorded publicly.
+To review a pull request, follow the checklists in `docs/reviewing.md`.
 
 Disagreements between reviewers are escalated and adjudicated rather than averaged.
 
